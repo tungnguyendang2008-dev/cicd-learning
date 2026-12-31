@@ -1,0 +1,38 @@
+name: Day 3 - First GitHub Actions
+
+on:
+  push:
+
+  pull_request:
+    branches:
+      - main
+
+  workflow_dispatch:
+
+jobs:
+  inspect-runner:
+    name: Inspect Ubuntu Runner
+    runs-on: ubuntu-24.04
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+
+      - name: Display runner information
+        run: |
+          echo "Operating system:"
+          uname -a
+
+          echo "Repository:"
+          echo "$GITHUB_REPOSITORY"
+
+          echo "Current reference:"
+          echo "$GITHUB_REF"
+
+      - name: Check repository files
+        run: |
+          echo "Current directory:"
+          pwd
+
+          echo "Repository files:"
+          ls -la
